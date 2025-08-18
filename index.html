@@ -2,172 +2,150 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Surprise for Nelly ❤️</title>
+  <title>❤️ Nelly Surprise ❤️</title>
   <style>
     body {
       margin: 0;
-      padding: 0;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #feb47b);
       font-family: 'Poppins', sans-serif;
       color: white;
       text-align: center;
-      overflow-x: hidden;
+      overflow: hidden;
+    }
+    .container {
+      max-width: 800px;
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.4);
+      box-shadow: 0 0 40px rgba(255,255,255,0.3);
+      animation: fadeIn 0.8s ease-in-out;
     }
     h1 {
-      font-size: 3em;
-      margin-top: 40px;
-      text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6;
-      animation: glow 2s ease-in-out infinite alternate;
+      font-size: 3rem;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
     }
-    @keyframes glow {
-      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6; }
-      to { text-shadow: 0 0 30px #fff, 0 0 40px #ff1a8c; }
+    .question {
+      font-size: 2rem;
+      margin-bottom: 30px;
     }
-    p {
-      font-size: 1.3em;
-      max-width: 700px;
-      margin: 20px auto;
+    input {
+      padding: 15px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: none;
+      width: 80%;
+      margin-bottom: 20px;
+      text-align: center;
     }
     button {
-      padding: 15px 30px;
-      font-size: 1.1em;
-      background: #fff;
+      padding: 15px 40px;
+      font-size: 1.3rem;
       border: none;
-      border-radius: 30px;
+      border-radius: 12px;
       cursor: pointer;
-      color: #ff1a8c;
-      margin: 10px;
-      transition: transform 0.2s;
+      background: #ff4081;
+      color: white;
+      transition: 0.3s;
     }
     button:hover {
-      transform: scale(1.1);
-      background: #ffe6f0;
+      background: #ff1744;
+      transform: scale(1.05);
     }
-    .hidden { display: none; }
-
-    /* Floating hearts */
-    .heart {
-      position: fixed;
-      bottom: -20px;
-      color: #fff;
-      font-size: 20px;
-      animation: floatUp 6s linear infinite;
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
     }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
-    }
-    #finalMessage {
-      font-size: 2.5em;
-      margin-top: 40px;
-      display: none;
-      animation: glow 2s infinite alternate;
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
     }
   </style>
 </head>
 <body>
-
-  <h1>💖 Hey Nelly 💖</h1>
-  <p>My precious love, you mean the world to me. 🌹</p>
-
-  <!-- Question 1 -->
-  <div id="q1">
-    <p>Do you love me? 💕</p>
-    <button onclick="nextQuestion('q1','q2')">Yes</button>
-    <button id="noBtn1" onmouseover="moveNo('noBtn1')">No</button>
+  <div class="container">
+    <h1>💖 To My Babe Nelly 💖</h1>
+    <div id="quiz">
+      <p class="question" id="question">Loading...</p>
+      <input type="text" id="answer" placeholder="Type your answer here ❤️">
+      <br>
+      <button onclick="nextQuestion()">Next ➡️</button>
+    </div>
   </div>
 
-  <!-- Question 2 -->
-  <div id="q2" class="hidden">
-    <p>Am I your one and only? 🥰</p>
-    <button onclick="nextQuestion('q2','q3')">Of course 😘</button>
-    <button onclick="alert('Nope! Wrong answer 😅')">Not sure</button>
-  </div>
-
-  <!-- Question 3 -->
-  <div id="q3" class="hidden">
-    <p>Will you marry me one day? 💍</p>
-    <button onclick="nextQuestion('q3','q4')">Yes, my love 💞</button>
-    <button onclick="alert('Haha! That’s the only answer I accept 😘')">No</button>
-  </div>
-
-  <!-- Question 4 -->
-  <div id="q4" class="hidden">
-    <p>Do you promise to never leave me? ❤️</p>
-    <button onclick="nextQuestion('q4','q5')">Always & Forever 💘</button>
-    <button onclick="alert('Wrong 😏, try again!')">Maybe</button>
-  </div>
-
-  <!-- Question 5 -->
-  <div id="q5" class="hidden">
-    <p>If I bring you chocolate, what will you give me back? 🍫</p>
-    <button onclick="alert('A kiss 😘... correct!'); nextQuestion('q5','q6')">A kiss 😘</button>
-    <button onclick="alert('Nooo! Only kisses accepted 😂')">Just thanks</button>
-  </div>
-
-  <!-- Question 6 -->
-  <div id="q6" class="hidden">
-    <p>If we fight, what will you do? 😅</p>
-    <button onclick="alert('Perfect answer 😍'); nextQuestion('q6','q7')">Hug you tighter 💞</button>
-    <button onclick="alert('Nah! You must hug me 😂')">Ignore you</button>
-  </div>
-
-  <!-- Question 7 -->
-  <div id="q7" class="hidden">
-    <p>Final Question: Do you accept this crazy romantic guy forever? 😜</p>
-    <button onclick="showSurprise()">YESSS ❤️</button>
-    <button id="noBtn2" onmouseover="moveNo('noBtn2')">No</button>
-  </div>
-
-  <!-- Surprise section -->
-  <div id="surprise" class="hidden">
-    <p>Every day with you is a blessing 🙏</p>
-    <p>I love you endlessly 💞</p>
-    <p>You are my best friend, my happiness, and my future 💍</p>
-    <h2 id="finalMessage">💘 I LOVE YOU NELLY FOREVER 💘</h2>
-  </div>
-
-  <!-- Background Music -->
-  <audio autoplay loop>
-    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
-  </audio>
-
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
   <script>
-    // Floating hearts
-    function createHeart() {
-      const heart = document.createElement("div");
-      heart.classList.add("heart");
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = Math.random() * 20 + 20 + "px";
-      heart.innerHTML = "❤";
-      document.body.appendChild(heart);
-      setTimeout(() => { heart.remove(); }, 6000);
-    }
-    setInterval(createHeart, 500);
+    // ✅ Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyB2mQNeygEwdWFCnHJnw9wlqHWKmXlfe38",
+      authDomain: "taptap-377d9.firebaseapp.com",
+      databaseURL: "https://taptap-377d9-default-rtdb.firebaseio.com",
+      projectId: "taptap-377d9",
+      storageBucket: "taptap-377d9.firebasestorage.app",
+      messagingSenderId: "146364410143",
+      appId: "1:146364410143:web:3ce902bdcaeb954091682a",
+      measurementId: "G-LRJ2TK7CDH"
+    };
 
-    // Next question flow
-    function nextQuestion(hideId, showId) {
-      document.getElementById(hideId).classList.add("hidden");
-      document.getElementById(showId).classList.remove("hidden");
+    // ✅ Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Questions
+    const questions = [
+      "How much do you love me, Nelly? 💕",
+      "What’s your favorite memory of us together? 🌹",
+      "Will you promise to always be my friend? 💍",
+      "If you were to describe me , how would it be? ✨",
+      "Do you believe we’re soulmates? 🌌",
+      "If you ever cheat, will you hide it well? 😏",
+      "How do you feel when I say 'I love you'? ❤️",
+      "What dream do you want us to achieve together? 🌍",
+      "Would you mind if we break up and be the best friends ever? 👰🤵",
+      "Final Question: Do you promise to be my one and only forever? 💖"
+    ];
+
+    let index = 0;
+    const questionEl = document.getElementById("question");
+    const answerEl = document.getElementById("answer");
+
+    function loadQuestion() {
+      questionEl.innerText = questions[index];
+      answerEl.value = "";
+      answerEl.focus();
     }
 
-    // Show final surprise
-    function showSurprise() {
-      document.getElementById("q7").classList.add("hidden");
-      document.getElementById("surprise").classList.remove("hidden");
-      document.getElementById("finalMessage").style.display = "block";
+    function nextQuestion() {
+      const answer = answerEl.value.trim();
+      if(answer !== "") {
+        // ✅ Save to Firebase
+        const ref = db.ref("nellyAnswers");
+        ref.push({
+          question: questions[index],
+          answer: answer,
+          timestamp: new Date().toISOString()
+        });
+      }
+
+      index++;
+      if(index < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz").innerHTML = `
+          <h2>🎉 Thank You My Love 🎉</h2>
+          <p>You’ve made me the happiest person alive! 💕</p>
+        `;
+      }
     }
 
-    // Move "No" button
-    function moveNo(btnId) {
-      let btn = document.getElementById(btnId);
-      let x = Math.floor(Math.random() * 200);
-      let y = Math.floor(Math.random() * 150);
-      btn.style.position = "relative";
-      btn.style.left = x + "px";
-      btn.style.top = y + "px";
-    }
+    loadQuestion();
   </script>
-
 </body>
 </html>
